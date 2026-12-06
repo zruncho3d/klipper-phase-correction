@@ -5,9 +5,9 @@
 <h3 align="center">Take the microstep buzz out of your X/Y motors.</h3>
 
 <p align="center">
-  Removes 57–94 % of the motor vibration that reaches the toolhead on the printers tested so far.<br>
-  About 20 minutes from the Mainsail panel, then you measure the difference on your own printer.<br>
-  No firmware flashing, no new hardware: Trinamic drivers and the accelerometer you use for input shaping.
+  Removes motor vibrations which reach the toolhead: 57–94% reductions measured, so far.<br>
+  In about 20 minutes, you can achieve sound-reduction benefits, with a Mainsail panel to guide the process.<br>
+  No firmware flashing, no new hardware: just needs the accelerometer you use for input shaping.
 </p>
 
 <p align="center">
@@ -36,7 +36,8 @@
 
 Stepper motors do not follow the commanded microstep angle perfectly: the rotor runs a
 little ahead or behind, periodically, with every electrical cycle. That ripple shakes the
-toolhead and is one cause of fine vertical banding (VFA) on walls. Prusa cancels it with
+toolhead and is one cause of fine vertical banding (VFA) on walls, as well as noise at
+audible frequencies.  Prusa cancels it with
 phase stepping. This plugin applies the same kind of correction on Klipper printers with
 Trinamic drivers and an accelerometer, through step timing instead of coil currents.
 
@@ -63,7 +64,7 @@ Voron Trident, CoreXY, TMC5160 at 64 microsteps, ADXL345. Correction ON vs OFF,
   1.0 µm, motor B at 20 mm/s from 11.5 to 1.0 µm.
 * **Below 20 mm/s** the default calibration does not measure; the correction is
   extrapolated and fades out towards 2 mm/s.
-* **Accelerometer measurements of idle moves only. No print comparison and no sound
+* **Accelerometer measurements of straight-line moves only. No print comparison and no sound
   measurement yet** (one tester: "you could really hear the difference").
 
 **Community test reports**, a selection (`PHASE_CORRECTION_VERIFY`, the motors
